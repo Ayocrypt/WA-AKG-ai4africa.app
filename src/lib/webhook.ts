@@ -711,6 +711,38 @@ function extractMessageContent(msg: any): { type: string, content: string, capti
 
     if (!messageContent) return { type: "UNKNOWN", content: "" };
 
+    // Interactive / button replies (Meta-like) — prefer stable button id for bot routing
+    if (messageContent.buttonsResponseMessage?.selectedButtonId) {
+        messageType = "BUTTON";
+        text = messageContent.buttonsResponseMessage.selectedButtonId;
+        return { type: messageType, content: text, caption };
+    }
+    if (messageContent.templateButtonReplyMessage?.selectedId) {
+        messageType = "BUTTON";
+        text = messageContent.templateButtonReplyMessage.selectedId;
+        return { type: messageType, content: text, caption };
+    }
+    if (messageContent.listResponseMessage?.singleSelectReply?.selectedRowId) {
+        messageType = "LIST";
+        text =
+            messageContent.listResponseMessage.singleSelectReply.selectedRowId ||
+            messageContent.listResponseMessage.title ||
+            "";
+        return { type: messageType, content: text, caption };
+    }
+    if (messageContent.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson) {
+        messageType = "BUTTON";
+        try {
+            const params = JSON.parse(
+                messageContent.interactiveResponseMessage.nativeFlowResponseMessage.paramsJson
+            );
+            text = String(params?.id || params?.selectedId || params?.title || "");
+        } catch {
+            text = "";
+        }
+        return { type: messageType, content: text, caption };
+    }
+
     if (messageContent.conversation) {
         text = messageContent.conversation;
     } else if (messageContent.extendedTextMessage?.text) {

@@ -44,6 +44,11 @@ next-env.d.ts
 # media files (downloaded by app)
 /data/media/*
 !/data/media/.gitkeep
+/data/*.db
+/data/*.db-*
 /public/media/*
 server.log
 /logs/
+
+# Prisma schema.prisma is generated from schema.base.prisma via db:prepare
+# (committed for convenience so the repo opens cleanly; regenerate after DB_PROVIDER change)

@@ -9,25 +9,16 @@ import {
     LayoutDashboard,
     MessageSquare,
     Users,
-    Settings,
     QrCode,
     ImageIcon,
     Webhook,
     CalendarClock,
     Bot,
-    Bell,
-    FileText,
-    Code,
-    Send,
     UserCheck,
     Megaphone,
-    HardDrive,
-    Activity,
     UserCircle,
     Tag,
     MessageCircleReply,
-    Contact,
-    UserPlus
 } from "lucide-react";
 import { useSidebar } from "./sidebar-context";
 import {
@@ -85,24 +76,25 @@ const navGroups: NavGroup[] = [
             { href: "/dashboard/webhooks", label: "Webhooks & API", icon: Webhook },
         ],
     },
-    {
-        label: "Developer",
-        items: [
-            { href: "/docs", label: "API Docs", icon: FileText },
-            { href: "/swagger", label: "Swagger UI", icon: Code, external: true },
-        ],
-    },
-    {
-        label: "Administration",
-        items: [
-            { href: "/dashboard/media", label: "Media Manager", icon: HardDrive },
-            { href: "/dashboard/sessions/access", label: "Session Access", icon: UserPlus },
-            { href: "/dashboard/users", label: "Users", icon: Users, superadminOnly: true },
-            { href: "/dashboard/settings", label: "Settings", icon: Settings },
-            { href: "/dashboard/system-monitor", label: "System Monitor", icon: Activity, superadminOnly: true },
-            { href: "/dashboard/notifications", label: "Notifications", icon: Bell, superadminOnly: true },
-        ],
-    },
+    // Hidden for AI4Africa UX (routes still reachable by URL)
+    // {
+    //     label: "Developer",
+    //     items: [
+    //         { href: "/docs", label: "API Docs", icon: FileText },
+    //         { href: "/swagger", label: "Swagger UI", icon: Code, external: true },
+    //     ],
+    // },
+    // {
+    //     label: "Administration",
+    //     items: [
+    //         { href: "/dashboard/media", label: "Media Manager", icon: HardDrive },
+    //         { href: "/dashboard/sessions/access", label: "Session Access", icon: UserPlus },
+    //         { href: "/dashboard/users", label: "Users", icon: Users, superadminOnly: true },
+    //         { href: "/dashboard/settings", label: "Settings", icon: Settings },
+    //         { href: "/dashboard/system-monitor", label: "System Monitor", icon: Activity, superadminOnly: true },
+    //         { href: "/dashboard/notifications", label: "Notifications", icon: Bell, superadminOnly: true },
+    //     ],
+    // },
 ];
 
 export function SidebarNav() {
@@ -223,8 +215,8 @@ function NavLink({ item, active, isCollapsed }: { item: NavItem; active: boolean
                 transition-all duration-200 group relative
                 ${isCollapsed ? "justify-center px-2 py-2.5 mx-1" : "gap-3 px-3 py-2"}
                 ${active
-                    ? "text-primary bg-primary/10 shadow-sm"
-                    : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                    ? "text-brand bg-brand-muted shadow-sm border-l-2 border-brand rounded-l-none"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                 }
             `}
         >

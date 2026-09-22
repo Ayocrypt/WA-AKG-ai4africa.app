@@ -13,7 +13,7 @@ import pkg from "../../package.json";
 
 const dev = process.env.NODE_ENV !== "production";
 const hostname = process.env.HOSTNAME || "localhost";
-const port = parseInt(process.env.PORT || "3030", 10);
+const port = parseInt(String(process.env.PORT || "3030").replace(/^["']|["']$/g, ""), 10);
 
 if (!process.env.AUTH_SECRET) {
   logger.error("Server", "AUTH_SECRET is not set. Generate one with: openssl rand -base64 32");

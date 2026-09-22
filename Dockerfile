@@ -1,4 +1,21 @@
+# =============================================================================
+# WA-AKG — single-container deploy (SQLite by default)
+# =============================================================================
+# Easy path (customers / Fly / Render / Railway):
+#   docker build -t wa-akg .
+#   docker run --rm -p 3030:3000 --env-file .env \
+#     -v wa-akg-data:/app/data -v wa-akg-uploads:/app/uploads wa-akg
+#
+# NOT for Vercel — needs a long-running Node process (Baileys WhatsApp sockets)
+# and a writable disk for SQLite + media. Use Fly, Render, Railway, or a VPS.
+#
+# Optional MySQL image (used by docker-compose.yml):
+#   docker build --build-arg DB_PROVIDER=mysql -t wa-akg-mysql .
+# =============================================================================
+
 FROM node:26-alpine AS builder
+ARG DB_PROVIDER=sqlite
+ENV DB_PROVIDER=$DB_PROVIDER
 RUN apk add --no-cache openssl ca-certificates
 WORKDIR /app
 
@@ -6,18 +23,27 @@ WORKDIR /app
 COPY package*.json ./
 COPY patches ./patches/
 COPY prisma ./prisma/
+COPY scripts/prepare-prisma.js ./scripts/prepare-prisma.js
 RUN npm ci --legacy-peer-deps && npm cache clean --force
 
-# Source & build
+# Source & build (.env is excluded by .dockerignore — secrets stay out of the image)
 COPY . .
-RUN npx prisma generate && npm run build
+RUN if [ "$DB_PROVIDER" = "mysql" ]; then \
+      export DATABASE_URL="mysql://root:build@127.0.0.1:3306/wa_akg"; \
+    else \
+      mkdir -p ./data && export DATABASE_URL="file:../data/wa_akg.db"; \
+    fi && \
+    node scripts/prepare-prisma.js && \
+    npx prisma generate && \
+    npm run build
 
-# Strip devDeps from node_modules after build
-# tsx needed at runtime, kept explicitly
-RUN npm prune --omit=dev && npm install --no-save tsx typescript
+# Strip devDeps; keep runtime CLIs used by CMD
+RUN npm prune --omit=dev && npm install --no-save tsx typescript prisma
 
 # Production image
 FROM node:26-alpine AS runner
+ARG DB_PROVIDER=sqlite
+ENV DB_PROVIDER=$DB_PROVIDER
 RUN apk add --no-cache openssl ca-certificates
 WORKDIR /app
 
@@ -26,13 +52,18 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/src ./src
 COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/tsconfig.json ./
-COPY --from=builder /app/scripts ./scripts
 
+RUN mkdir -p /app/data /app/uploads
+
+# Runtime defaults (override with docker run -e / --env-file .env)
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+ENV DB_PROVIDER=sqlite
+ENV DATABASE_URL=file:../data/wa_akg.db
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma db push && (if [ -n \"$ADMIN_EMAIL\"] && [ -n \"$ADMIN_PASSWORD\"]; then node scripts/setup-admin.js \"$ADMIN_EMAIL\" \"$ADMIN_PASSWORD\"; fi) && node node_modules/tsx/dist/cli.mjs src/server/index.ts"]
+CMD ["sh", "-c", "npx prisma db push && (if [ -n \"$ADMIN_EMAIL\" ] && [ -n \"$ADMIN_PASSWORD\" ]; then node scripts/setup-admin.js \"$ADMIN_EMAIL\" \"$ADMIN_PASSWORD\"; fi) && node node_modules/tsx/dist/cli.mjs src/server/index.ts"]

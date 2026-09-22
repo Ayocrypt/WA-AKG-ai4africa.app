@@ -15,7 +15,7 @@ export const contentType = "image/png";
 export default async function Icon() {
     // Default config
     let letter = "W";
-    let color = "#16a34a"; // green-600
+    let color = "#006b5f"; // AI4Africa brand
 
     try {
         // Fetch system config

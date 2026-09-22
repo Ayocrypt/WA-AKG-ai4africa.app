@@ -217,55 +217,57 @@ export default function SessionDetailPage() {
                 </h1>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                 {/* Status Card */}
-                <Card className="md:col-span-2">
-                    <CardHeader>
-                        <CardTitle className="flex items-center justify-between">
-                            Session Status
-                            <div className={`px-3 py-1 rounded-full text-xs font-bold ${session.status === 'CONNECTED' ? 'bg-green-100 text-green-700' :
+                <Card className="md:col-span-2 brand-card min-w-0">
+                    <CardHeader className="min-w-0">
+                        <CardTitle className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+                            <span className="truncate">Session Status</span>
+                            <div className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 self-start ${session.status === 'CONNECTED' ? 'bg-brand-muted text-brand' :
                                 session.status === 'STOPPED' ? 'bg-red-100 text-red-700' :
-                                    'bg-yellow-100 text-yellow-700'
+                                    'bg-amber-100 text-amber-700'
                                 }`}>
                                 {session.status}
                             </div>
                         </CardTitle>
                         <CardDescription>Real-time connection status and uptime.</CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 bg-gray-50 rounded-lg">
-                                <span className="text-sm text-gray-500 block">Uptime</span>
-                                <span className="text-xl font-mono font-medium">{formatUptime(uptime)}</span>
+                    <CardContent className="space-y-4 min-w-0">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <div className="p-3 sm:p-4 bg-muted/50 rounded-lg min-w-0">
+                                <span className="text-sm text-muted-foreground block">Uptime</span>
+                                <span className="text-lg sm:text-xl font-mono font-medium break-all">{formatUptime(uptime)}</span>
                             </div>
-                            <div className="p-4 bg-gray-50 rounded-lg">
-                                <span className="text-sm text-gray-500 block">Connected As</span>
-                                <span className="text-lg font-medium truncate">{session.me?.name || session.me?.id || "-"}</span>
+                            <div className="p-3 sm:p-4 bg-muted/50 rounded-lg min-w-0">
+                                <span className="text-sm text-muted-foreground block">Connected As</span>
+                                <span className="text-base sm:text-lg font-medium block truncate" title={session.me?.name || session.me?.id || "-"}>
+                                    {session.me?.name || session.me?.id || "-"}
+                                </span>
                             </div>
                         </div>
 
                         {/* System Resource Extension */}
                         {session.status === 'CONNECTED' && systemMetrics && (
                             <div className="mt-4 pt-4 border-t">
-                                <h4 className="text-sm font-semibold mb-3 flex items-center gap-2"><Activity className="h-4 w-4" /> System Health</h4>
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                    <div className="bg-slate-50 p-3 rounded border text-center relative overflow-hidden">
-                                        <Wifi className="h-4 w-4 text-slate-400 absolute top-2 right-2" />
-                                        <div className="text-xs text-slate-500">Ping state</div>
-                                        <div className="font-bold text-green-600 mt-1">{systemMetrics.ping}</div>
+                                <h4 className="text-sm font-semibold mb-3 flex items-center gap-2"><Activity className="h-4 w-4 text-brand" /> System Health</h4>
+                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                                    <div className="bg-muted/40 p-3 rounded-lg border border-border text-center relative overflow-hidden min-w-0">
+                                        <Wifi className="h-4 w-4 text-muted-foreground absolute top-2 right-2" />
+                                        <div className="text-xs text-muted-foreground">Ping state</div>
+                                        <div className="font-bold text-brand mt-1 truncate">{systemMetrics.ping}</div>
                                     </div>
-                                    <div className="bg-slate-50 p-3 rounded border text-center">
-                                        <div className="text-xs text-slate-500">Store Contacts</div>
-                                        <div className="font-bold text-slate-700 mt-1">{systemMetrics.store?.contacts || 0}</div>
+                                    <div className="bg-muted/40 p-3 rounded-lg border border-border text-center min-w-0">
+                                        <div className="text-xs text-muted-foreground">Store Contacts</div>
+                                        <div className="font-bold text-foreground mt-1 truncate">{systemMetrics.store?.contacts || 0}</div>
                                     </div>
-                                    <div className="bg-slate-50 p-3 rounded border text-center">
-                                        <div className="text-xs text-slate-500">Store Chats</div>
-                                        <div className="font-bold text-slate-700 mt-1">{systemMetrics.store?.chats || 0}</div>
+                                    <div className="bg-muted/40 p-3 rounded-lg border border-border text-center min-w-0">
+                                        <div className="text-xs text-muted-foreground">Store Chats</div>
+                                        <div className="font-bold text-foreground mt-1 truncate">{systemMetrics.store?.chats || 0}</div>
                                     </div>
-                                    <div className="bg-slate-50 p-3 rounded border text-center relative">
-                                        <MemoryStick className="h-4 w-4 text-slate-400 absolute top-2 right-2 opacity-50" />
-                                        <div className="text-xs text-slate-500">Store Msgs</div>
-                                        <div className="font-bold text-slate-700 mt-1">{systemMetrics.store?.messages || 0}</div>
+                                    <div className="bg-muted/40 p-3 rounded-lg border border-border text-center relative min-w-0">
+                                        <MemoryStick className="h-4 w-4 text-muted-foreground absolute top-2 right-2 opacity-50" />
+                                        <div className="text-xs text-muted-foreground">Store Msgs</div>
+                                        <div className="font-bold text-foreground mt-1 truncate">{systemMetrics.store?.messages || 0}</div>
                                     </div>
                                 </div>
                             </div>

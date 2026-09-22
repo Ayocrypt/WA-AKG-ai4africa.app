@@ -19,57 +19,61 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
     return (
         <aside
             className={`
-                bg-background/80 backdrop-blur-xl border-r border-border/40
+                bg-sidebar border-r border-sidebar-border
                 hidden md:flex flex-col h-full sticky left-0 top-0 z-20
-                shadow-[1px_0_12px_-4px_rgba(0,0,0,0.08)]
                 transition-all duration-300 ease-in-out
-                ${isCollapsed ? "w-[72px]" : "w-[260px]"}
+                ${isCollapsed ? "w-[72px]" : "w-[248px]"}
             `}
         >
-            {/* Logo / Brand */}
-            <div className={`border-b border-border/30 transition-all duration-300 ${isCollapsed ? "px-3 py-4" : "px-5 py-5"}`}>
+            <div className={`border-b border-sidebar-border transition-all duration-300 ${isCollapsed ? "px-3 py-4" : "px-4 py-5"}`}>
                 {isCollapsed ? (
                     <div className="flex justify-center">
-                        <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        <div className="h-9 w-9 rounded-xl bg-brand flex items-center justify-center text-brand-foreground font-bold text-sm shadow-sm">
                             {appName.charAt(0)}
                         </div>
                     </div>
                 ) : (
-                    <>
-                        <h1 className="text-xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">
-                            {appName}
-                        </h1>
-                        <p className="text-[10px] text-muted-foreground mt-0.5 font-medium">WhatsApp Gateway</p>
-                    </>
+                    <div className="flex items-center gap-3 min-w-0">
+                        <div className="h-9 w-9 shrink-0 rounded-xl bg-brand flex items-center justify-center text-brand-foreground font-bold text-sm shadow-sm">
+                            {appName.charAt(0)}
+                        </div>
+                        <div className="min-w-0">
+                            <h1 className="text-base font-bold tracking-tight text-brand truncate">
+                                {appName}
+                            </h1>
+                            <p className="text-[10px] text-muted-foreground font-medium truncate">
+                                AI4Africa Gateway
+                            </p>
+                        </div>
+                    </div>
                 )}
             </div>
 
-            {/* Navigation */}
             <SidebarNav />
 
-            {/* User Footer */}
-            <div 
+            <div
                 suppressHydrationWarning={true}
-                className={`border-t border-border/30 bg-background/40 transition-all duration-300 ${isCollapsed ? "p-2" : "p-4"}`}
+                className={`border-t border-sidebar-border mt-auto transition-all duration-300 ${isCollapsed ? "p-2" : "p-3"}`}
             >
                 {isCollapsed ? (
                     <div suppressHydrationWarning={true} className="flex flex-col items-center gap-2">
-                        <div suppressHydrationWarning={true} className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary/20 to-blue-500/20 flex items-center justify-center text-xs font-bold text-primary">
+                        <div suppressHydrationWarning={true} className="h-8 w-8 rounded-lg bg-brand-muted flex items-center justify-center text-xs font-bold text-brand">
                             {userName?.charAt(0)?.toUpperCase() || "U"}
                         </div>
                         <button
                             onClick={() => signOut({ callbackUrl: "/auth/login" })}
                             className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                            title="Sign out"
                         >
                             <LogOut size={16} />
                         </button>
                     </div>
                 ) : (
                     <>
-                        <div suppressHydrationWarning={true} className="flex items-center gap-2.5 mb-3">
-                            <div 
+                        <div suppressHydrationWarning={true} className="flex items-center gap-2.5 mb-2.5 min-w-0">
+                            <div
                                 suppressHydrationWarning={true}
-                                className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary/20 to-blue-500/20 flex items-center justify-center text-xs font-bold text-primary border border-primary/10"
+                                className="h-8 w-8 shrink-0 rounded-lg bg-brand-muted flex items-center justify-center text-xs font-bold text-brand"
                             >
                                 {userName?.charAt(0)?.toUpperCase() || "U"}
                             </div>
@@ -81,7 +85,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                         <Button
                             variant="outline"
                             size="sm"
-                            className="w-full flex items-center justify-center gap-2 text-xs h-8 rounded-lg border-border/40 hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors"
+                            className="w-full flex items-center justify-center gap-2 text-xs h-8 rounded-lg border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors"
                             onClick={() => signOut({ callbackUrl: "/auth/login" })}
                         >
                             <LogOut size={14} /> Sign Out

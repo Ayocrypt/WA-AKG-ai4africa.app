@@ -1,3 +1,10 @@
+# WA-AKG-ai4africa.app
+
+AI4Africa fork of WA-AKG - single-Dockerfile / SQLite deploy (Fly, Render, Railway).
+Upstream: https://github.com/mrifqidaffaaditya/WA-AKG
+
+---
+
 <div align="center">
 
 # 🚀 WA-AKG: The Ultimate WhatsApp Gateway & Dashboard

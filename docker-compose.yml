@@ -13,20 +13,24 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
-      timeout: 5s
-      retries: 5
+      timeout: 10s
+      retries: 30
+      start_period: 120s
 
   app:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DB_PROVIDER: mysql
     container_name: wa-akg-app
     restart: always
     ports:
-      - "3000:3000"
+      - "3030:3000"
     environment:
+      - DB_PROVIDER=mysql
       - DATABASE_URL=mysql://root:${MYSQL_ROOT_PASSWORD}@db:3306/${MYSQL_DATABASE:-wa_akg}
       - AUTH_SECRET=${AUTH_SECRET}
       - BASE_URL=${BASE_URL:-http://localhost:3000}
@@ -40,10 +44,11 @@ services:
       - NEXT_PUBLIC_SWAGGER_USERNAME=${NEXT_PUBLIC_SWAGGER_USERNAME:-admin}
       - NEXT_PUBLIC_SWAGGER_PASSWORD=${NEXT_PUBLIC_SWAGGER_PASSWORD}
       - NEXT_PUBLIC_SWAGGER_ENABLED=${NEXT_PUBLIC_SWAGGER_ENABLED:-true}
-      - TZ=${TZ:-Asia/Jakarta}
-      - LOCALE=${LOCALE:-id-ID}
+      - TZ=${TZ:-Africa/Lagos}
+      - LOCALE=${LOCALE:-en-NG}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - APP_NAME=${APP_NAME:-WA-AKG · AI4Africa}
     depends_on:
       db:
         condition: service_healthy

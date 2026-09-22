@@ -9,24 +9,17 @@ import {
     LayoutDashboard,
     MessageSquare,
     Users,
-    Settings,
     LogOut,
     QrCode,
     ImageIcon,
     Webhook,
     CalendarClock,
     Bot,
-    Bell,
-    FileText,
-    Code,
     UserCheck,
     Megaphone,
-    HardDrive,
-    Activity,
     UserCircle,
     Tag,
     MessageCircleReply,
-    UserPlus,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
@@ -72,24 +65,25 @@ const navGroups: NavGroup[] = [
             { href: "/dashboard/webhooks", label: "Webhooks & API", icon: Webhook },
         ],
     },
-    {
-        label: "Developer",
-        items: [
-            { href: "/docs", label: "API Docs", icon: FileText },
-            { href: "/swagger", label: "Swagger UI", icon: Code, external: true },
-        ],
-    },
-    {
-        label: "Administration",
-        items: [
-            { href: "/dashboard/media", label: "Media Manager", icon: HardDrive },
-            { href: "/dashboard/sessions/access", label: "Session Access", icon: UserPlus },
-            { href: "/dashboard/users", label: "Users", icon: Users },
-            { href: "/dashboard/settings", label: "Settings", icon: Settings },
-            { href: "/dashboard/system-monitor", label: "System Monitor", icon: Activity, superadminOnly: true },
-            { href: "/dashboard/notifications", label: "Notifications", icon: Bell, superadminOnly: true },
-        ],
-    },
+    // Hidden for AI4Africa UX (routes still reachable by URL)
+    // {
+    //     label: "Developer",
+    //     items: [
+    //         { href: "/docs", label: "API Docs", icon: FileText },
+    //         { href: "/swagger", label: "Swagger UI", icon: Code, external: true },
+    //     ],
+    // },
+    // {
+    //     label: "Administration",
+    //     items: [
+    //         { href: "/dashboard/media", label: "Media Manager", icon: HardDrive },
+    //         { href: "/dashboard/sessions/access", label: "Session Access", icon: UserPlus },
+    //         { href: "/dashboard/users", label: "Users", icon: Users },
+    //         { href: "/dashboard/settings", label: "Settings", icon: Settings },
+    //         { href: "/dashboard/system-monitor", label: "System Monitor", icon: Activity, superadminOnly: true },
+    //         { href: "/dashboard/notifications", label: "Notifications", icon: Bell, superadminOnly: true },
+    //     ],
+    // },
 ];
 
 export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
@@ -114,7 +108,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
             <SheetContent side="left" className="w-[85vw] sm:w-[320px] p-0 flex flex-col">
                 <SheetHeader className="px-5 py-4 text-left border-b border-slate-100">
                     <SheetTitle className="text-xl font-bold text-slate-800">{appName}</SheetTitle>
-                    <SheetDescription className="text-[11px] text-slate-400 -mt-1">WhatsApp Gateway</SheetDescription>
+                    <SheetDescription className="text-[11px] text-slate-400 -mt-1">AI4Africa Gateway</SheetDescription>
                 </SheetHeader>
 
                 <nav className="flex-1 px-3 py-3 overflow-y-auto space-y-1">
