@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu, ChevronDown } from "lucide-react";
@@ -107,8 +108,21 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
             </SheetTrigger>
             <SheetContent side="left" className="w-[85vw] sm:w-[320px] p-0 flex flex-col">
                 <SheetHeader className="px-5 py-4 text-left border-b border-slate-100">
-                    <SheetTitle className="text-xl font-bold text-slate-800">{appName}</SheetTitle>
-                    <SheetDescription className="text-[11px] text-slate-400 -mt-1">AI4Africa Gateway</SheetDescription>
+                    <div className="space-y-2">
+                        <Image
+                            src="/branding/ai4africa-apps-logo.png"
+                            alt="AI4 Africa Apps"
+                            width={160}
+                            height={48}
+                            className="h-10 w-auto object-contain object-left"
+                        />
+                        <div className="min-w-0">
+                            <SheetTitle className="text-lg font-bold text-slate-800">{appName}</SheetTitle>
+                            <SheetDescription className="text-[11px] text-slate-400">
+                                Powered by WA-AKG (open source)
+                            </SheetDescription>
+                        </div>
+                    </div>
                 </SheetHeader>
 
                 <nav className="flex-1 px-3 py-3 overflow-y-auto space-y-1">

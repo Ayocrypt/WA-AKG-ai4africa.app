@@ -1,9 +1,10 @@
 # WA-AKG on Fly.io — uses ./Dockerfile (SQLite by default)
 # Deploy: fly launch (first time) OR fly deploy
-# Create volume once: fly volumes create wa_akg_data --region <region> --size 3
 # Secrets: fly secrets set AUTH_SECRET=... BASE_URL=https://<app>.fly.dev NEXTAUTH_URL=https://<app>.fly.dev ...
 #
 # Keep machines running — Baileys WhatsApp sockets die if the VM auto-stops.
+# No Fly volumes by default (extra cost). Data lives on the machine disk and
+# can disappear on redeploy/restart — fine for light / customer demos.
 
 app = "wa-akg-ai4africa"
 primary_region = "lhr"
@@ -26,14 +27,15 @@ primary_region = "lhr"
   min_machines_running = 1
   processes = ["app"]
 
-[[mounts]]
-  source = "wa_akg_data"
-  destination = "/app/data"
-
-[[mounts]]
-  source = "wa_akg_uploads"
-  destination = "/app/uploads"
+# Optional persistent disks (costs money — leave commented unless you need it)
+# Create first: fly volumes create wa_akg_data --region lhr --size 1
+# [[mounts]]
+#   source = "wa_akg_data"
+#   destination = "/app/data"
+# [[mounts]]
+#   source = "wa_akg_uploads"
+#   destination = "/app/uploads"
 
 [[vm]]
-  size = "shared-cpu-2x"
-  memory = "2048mb"
+  size = "shared-cpu-1x"
+  memory = "1024mb"

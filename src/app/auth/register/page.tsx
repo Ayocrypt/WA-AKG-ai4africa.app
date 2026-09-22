@@ -17,6 +17,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Bot, ArrowRight, Loader2 } from "lucide-react";
 import Link from 'next/link';
+import Image from 'next/image';
 
 const formSchema = z.object({
     name: z.string().min(2, "Name must be at least 2 characters"),
@@ -102,9 +103,14 @@ export default function RegisterPage() {
 
             <div className="relative z-10 w-full max-w-md p-4 animate-in fade-in zoom-in-95 duration-500">
                 <div className="flex flex-col items-center mb-8">
-                    <div className="relative flex h-16 w-16 mb-4 items-center justify-center rounded-2xl bg-brand text-brand-foreground shadow-lg shadow-brand/25">
-                        <Bot className="h-8 w-8" />
-                    </div>
+                    <Image
+                        src="/branding/ai4africa-apps-logo.png"
+                        alt="AI4 Africa Apps"
+                        width={160}
+                        height={64}
+                        className="h-16 w-auto mb-4 object-contain"
+                        priority
+                    />
                     <h1 className="text-3xl font-bold tracking-tight text-foreground">Create Account</h1>
                     <p className="text-muted-foreground mt-2">Join WA-AKG · AI4Africa</p>
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { SidebarNav } from "./sidebar-nav";
 import { useSidebar } from "./sidebar-context";
 import { Button } from "@/components/ui/button";
@@ -28,21 +29,31 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
             <div className={`border-b border-sidebar-border transition-all duration-300 ${isCollapsed ? "px-3 py-4" : "px-4 py-5"}`}>
                 {isCollapsed ? (
                     <div className="flex justify-center">
-                        <div className="h-9 w-9 rounded-xl bg-brand flex items-center justify-center text-brand-foreground font-bold text-sm shadow-sm">
-                            {appName.charAt(0)}
-                        </div>
+                        <Image
+                            src="/branding/ai4africa-apps-logo.png"
+                            alt="AI4 Africa Apps"
+                            width={36}
+                            height={36}
+                            className="h-9 w-9 object-contain"
+                            priority
+                        />
                     </div>
                 ) : (
-                    <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-9 w-9 shrink-0 rounded-xl bg-brand flex items-center justify-center text-brand-foreground font-bold text-sm shadow-sm">
-                            {appName.charAt(0)}
-                        </div>
+                    <div className="space-y-3 min-w-0">
+                        <Image
+                            src="/branding/ai4africa-apps-logo.png"
+                            alt="AI4 Africa Apps"
+                            width={180}
+                            height={48}
+                            className="h-10 w-auto max-w-full object-contain object-left"
+                            priority
+                        />
                         <div className="min-w-0">
                             <h1 className="text-base font-bold tracking-tight text-brand truncate">
                                 {appName}
                             </h1>
                             <p className="text-[10px] text-muted-foreground font-medium truncate">
-                                AI4Africa Gateway
+                                Powered by WA-AKG (open source)
                             </p>
                         </div>
                     </div>
