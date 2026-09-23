@@ -104,11 +104,11 @@ export default function RegisterPage() {
             <div className="relative z-10 w-full max-w-md p-4 animate-in fade-in zoom-in-95 duration-500">
                 <div className="flex flex-col items-center mb-8">
                     <Image
-                        src="/branding/ai4africa-apps-logo.png"
+                        src="/branding/ai4africa-icon-circle.png"
                         alt="AI4 Africa Apps"
-                        width={160}
-                        height={64}
-                        className="h-16 w-auto mb-4 object-contain"
+                        width={72}
+                        height={72}
+                        className="h-[72px] w-[72px] mb-4 rounded-full object-contain"
                         priority
                     />
                     <h1 className="text-3xl font-bold tracking-tight text-foreground">Create Account</h1>

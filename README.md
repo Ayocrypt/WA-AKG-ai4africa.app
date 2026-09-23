@@ -1,19 +1,26 @@
-# WA-AKG-ai4africa.app
-
 <p align="center">
-  <img src="public/branding/ai4africa-apps-logo.png" alt="AI4 AFRICA APPS logo featuring a stylized map of Africa with network nodes and traditional patterns" width="280" />
+  <img src="public/branding/ai4africa-icon-circle.png" alt="AI4 AFRICA APPS" width="88" height="88" />
 </p>
 
-AI4Africa fork of [WA-AKG](https://github.com/mrifqidaffaaditya/WA-AKG) (open source WhatsApp gateway).  
-We keep WA-AKG credit and add AI4Africa branding for customer deploys.
+<h1 align="center">WA-AKG · AI4Africa</h1>
 
-**Deploy guide:** [DEPLOY.md](DEPLOY.md) — single Dockerfile (Fly/Render/Railway, no paid volumes) or VPS + MySQL/Postgres.
+<p align="center">
+  Open-source WhatsApp gateway from
+  <a href="https://github.com/mrifqidaffaaditya/WA-AKG">WA-AKG</a>,
+  branded for <strong>AI4 AFRICA APPS</strong> customer deploys.
+</p>
+
+<p align="center">
+  <a href="DEPLOY.md">Deploy (Fly / Render / Railway)</a>
+  ·
+  <a href="https://github.com/mrifqidaffaaditya/WA-AKG">Upstream project</a>
+</p>
 
 ---
 
 <div align="center">
 
-# ???? WA-AKG: The Ultimate WhatsApp Gateway & Dashboard
+# 🚀 WA-AKG: The Ultimate WhatsApp Gateway & Dashboard
 
 [![WhatsApp Bot](https://img.shields.io/badge/WhatsApp-Bot-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
@@ -30,13 +37,13 @@ Built with **Next.js 15**, **React**, and **Baileys** for high-performance messa
 > [!TIP]
 > **Looking for the latest features?** Check out the [beta branch](https://github.com/mrifqidaffaaditya/WA-AKG/tree/beta) or our [pre-releases](https://github.com/mrifqidaffaaditya/WA-AKG/releases) for experimental sources.
 
-[Features](#-key-features) ??? [User Guide](docs/USER_GUIDE.md) ??? [API Documentation](docs/API_DOCUMENTATION.md) ??? [Database Setup](docs/DATABASE_SETUP.md) ??? [Installation](#-quick-installation)
+[Features](#-key-features) • [User Guide](docs/USER_GUIDE.md) • [API Documentation](docs/API_DOCUMENTATION.md) • [Database Setup](docs/DATABASE_SETUP.md) • [Installation](#-quick-installation)
 
 </div>
 
 ---
 
-## ???? Complete Documentation
+## 📖 Complete Documentation
 
 WA-AKG comes with extensive documentation designed for both developers and users.
 
@@ -47,11 +54,11 @@ WA-AKG comes with extensive documentation designed for both developers and users
 
 ---
 
-## ???? Why WA-AKG WhatsApp API Gateway?
+## 🌟 Why WA-AKG WhatsApp API Gateway?
 
 WA-AKG transforms your WhatsApp into a fully programmable RESTful API. It's designed for scale, reliability, and ease of use, making it the perfect bridge between your business logic and WhatsApp's global reach. Excellent for developing a **WhatsApp Bot**, Automation, or Customer Service Gateway.
 
-### ??????? How it Works
+### 🏗️ How it Works
 
 ```mermaid
 graph LR
@@ -62,21 +69,21 @@ graph LR
     API -.->|Event| Webhook([External CRM / API])
 ```
 
-### ???? Key Features
+### 🔥 Key Features
 
-- **???? Multi-Session Management**: Connect and manage unlimited WhatsApp accounts simultaneously via simple QR code scans.
-- **??? Pro WhatsApp Engine**: Powered by `@whiskeysockets/baileys` for high-speed, stable, and secure WebSocket connections.
-- **???? Advanced Scheduler**: Precise message planning with **Media Support** (Images, Video, Docs).
-- **???? Safe Broadcast**: Built-in anti-ban mechanisms with randomized delays (10-30s) and batch processing.
-- **???? Smart Auto-Reply**: Keywords matching with **Context Support** (Group/Private/All) and **Media Attachments**.
-- **??????? Granular Access Control**: Full **Whitelist** & **Blacklist** support for both Bot Commands and Auto Replies.
-- **???? Enterprise Webhooks**: Robust real-time event forwarding for messages, connections, status changes, and group updates.
-- **???? Advanced Contacts**: Rich contact management with LID, verified names, and profile pictures.
-- **???? Creative Tools**: Built-in Sticker Maker with background removal (`remove.bg` integration).
-- **???? Open API Spec**: Fully documented via `swagger-ui-react` at `/docs`.
+- **📱 Multi-Session Management**: Connect and manage unlimited WhatsApp accounts simultaneously via simple QR code scans.
+- **⚡ Pro WhatsApp Engine**: Powered by `@whiskeysockets/baileys` for high-speed, stable, and secure WebSocket connections.
+- **📅 Advanced Scheduler**: Precise message planning with **Media Support** (Images, Video, Docs).
+- **📢 Safe Broadcast**: Built-in anti-ban mechanisms with randomized delays (10-30s) and batch processing.
+- **🤖 Smart Auto-Reply**: Keywords matching with **Context Support** (Group/Private/All) and **Media Attachments**.
+- **🛡️ Granular Access Control**: Full **Whitelist** & **Blacklist** support for both Bot Commands and Auto Replies.
+- **🔗 Enterprise Webhooks**: Robust real-time event forwarding for messages, connections, status changes, and group updates.
+- **📇 Advanced Contacts**: Rich contact management with LID, verified names, and profile pictures.
+- **🎨 Creative Tools**: Built-in Sticker Maker with background removal (`remove.bg` integration).
+- **📘 Open API Spec**: Fully documented via `swagger-ui-react` at `/docs`.
 
 <details>
-<summary>???? <b>View Webhook Payload Example</b></summary>
+<summary>📂 <b>View Webhook Payload Example</b></summary>
 
 ```json
 {
@@ -103,7 +110,7 @@ graph LR
 
 ---
 
-## ???? Integrations: Native n8n Support
+## 🧩 Integrations: Native n8n Support
 
 WA-AKG natively supports **n8n**! You can build complex, no-code/low-code WhatsApp automation workflows using our official community nodes.
 
@@ -112,11 +119,11 @@ WA-AKG natively supports **n8n**! You can build complex, no-code/low-code WhatsA
 - **Action Node**: Full control over messaging, groups, sessions, contacts, and labels directly from your n8n workflows.
 - **Trigger Node**: Instantly catch real-time webhooks (Message Received, Group Joined, etc.) and trigger your workflows automatically.
 
-???? **[View on npm (n8n-nodes-wa-akg)](https://www.npmjs.com/package/n8n-nodes-wa-akg)**
+👉 **[View on npm (n8n-nodes-wa-akg)](https://www.npmjs.com/package/n8n-nodes-wa-akg)**
 
 ---
 
-## ???? Quick Installation
+## 🚀 Quick Installation
 
 ### 1. Prerequisites
 - Node.js 20+ (Node.js 22 recommended)
@@ -183,14 +190,14 @@ We provide a built-in [start.sh](file:///home/aditya/project/WA-AKG/start.sh) sc
 
 ---
 
-### ???? Alternative: Docker Deployment
+### 🐋 Alternative: Docker Deployment
 Although **PM2 is highly recommended**, you can also deploy using Docker Compose:
 
 1. **Prepare Environment**:
    ```bash
    cp .env.example .env
    ```
-   Edit `.env` ??? set `DATABASE_URL` (points to the MySQL container), `AUTH_SECRET`, and other branding settings.
+   Edit `.env` — set `DATABASE_URL` (points to the MySQL container), `AUTH_SECRET`, and other branding settings.
 
 2. **Start Services**:
    ```bash
@@ -200,7 +207,7 @@ Although **PM2 is highly recommended**, you can also deploy using Docker Compose
 
 ---
 
-## ???? API Reference Overview
+## 📚 API Reference Overview
 
 WA-AKG provides a comprehensive REST API to integrate WhatsApp Messaging directly into your applications. Full details in [API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
 
@@ -229,7 +236,7 @@ curl -X POST http://localhost:3000/api/messages/session_01/62812345678@s.whatsap
 
 ---
 
-## ?????? Known Issues / Caveats
+## ⚠️ Known Issues / Caveats
 
 > [!WARNING]
 > **Status Update Feature (POST `/api/status/update`)**
@@ -243,17 +250,17 @@ curl -X POST http://localhost:3000/api/messages/session_01/62812345678@s.whatsap
 
 ---
 
-## ??????? Security
+## 🛡️ Security
 - **API Key Auth**: Secured endpoints using `X-API-Key` header.
 - **RBAC**: Multi-role support (`SUPERADMIN`, `OWNER`, `STAFF`).
 - **Encrypted Passwords**: All passwords hashed with bcrypt.
-- **JWT Encryption**: Session tokens signed with `AUTH_SECRET` (wajib diisi ??? tidak ada fallback).
+- **JWT Encryption**: Session tokens signed with `AUTH_SECRET` (wajib diisi — tidak ada fallback).
 - **Input Validation**: Zod schemas on critical endpoints.
 - **Media Protection**: Path traversal prevention, session-scoped media access.
 
 ---
 
 <div align="center">
-  Built with ?????? by <a href="https://github.com/mrifqidaffaaditya">Aditya</a>  
+  Built with ❤️ by <a href="https://github.com/mrifqidaffaaditya">Aditya</a>  
   Licensed under <a href="LICENSE">MIT</a>
 </div>

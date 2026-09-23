@@ -110,11 +110,11 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                 <SheetHeader className="px-5 py-4 text-left border-b border-slate-100">
                     <div className="space-y-2">
                         <Image
-                            src="/branding/ai4africa-apps-logo.png"
+                            src="/branding/ai4africa-icon-circle.png"
                             alt="AI4 Africa Apps"
-                            width={160}
-                            height={48}
-                            className="h-10 w-auto object-contain object-left"
+                            width={40}
+                            height={40}
+                            className="h-10 w-10 rounded-full object-contain"
                         />
                         <div className="min-w-0">
                             <SheetTitle className="text-lg font-bold text-slate-800">{appName}</SheetTitle>

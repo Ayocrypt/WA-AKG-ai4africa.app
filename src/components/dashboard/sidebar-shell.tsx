@@ -30,22 +30,22 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                 {isCollapsed ? (
                     <div className="flex justify-center">
                         <Image
-                            src="/branding/ai4africa-apps-logo.png"
+                            src="/branding/ai4africa-icon-circle.png"
                             alt="AI4 Africa Apps"
                             width={36}
                             height={36}
-                            className="h-9 w-9 object-contain"
+                            className="h-9 w-9 rounded-full object-contain"
                             priority
                         />
                     </div>
                 ) : (
-                    <div className="space-y-3 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
                         <Image
-                            src="/branding/ai4africa-apps-logo.png"
+                            src="/branding/ai4africa-icon-circle.png"
                             alt="AI4 Africa Apps"
-                            width={180}
-                            height={48}
-                            className="h-10 w-auto max-w-full object-contain object-left"
+                            width={36}
+                            height={36}
+                            className="h-9 w-9 shrink-0 rounded-full object-contain"
                             priority
                         />
                         <div className="min-w-0">
@@ -53,7 +53,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                                 {appName}
                             </h1>
                             <p className="text-[10px] text-muted-foreground font-medium truncate">
-                                Powered by WA-AKG (open source)
+                                Powered by WA-AKG
                             </p>
                         </div>
                     </div>
