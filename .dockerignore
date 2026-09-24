@@ -21,8 +21,8 @@ test-*.js
 fix_test.js
 *.patch
 
-# Environment
-.env
+# Keep local overrides out. The main .env IS copied into the image
+# (edit .env, then docker build / fly deploy — no extra Fly secrets needed).
 .env.local
 .env.production
 .env.*.local

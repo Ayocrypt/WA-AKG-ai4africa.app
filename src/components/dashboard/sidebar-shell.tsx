@@ -4,6 +4,7 @@ import Image from "next/image";
 import { SidebarNav } from "./sidebar-nav";
 import { useSidebar } from "./sidebar-context";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { LogOut } from "lucide-react";
 import { signOut } from "next-auth/react";
 
@@ -30,8 +31,8 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                 {isCollapsed ? (
                     <div className="flex justify-center">
                         <Image
-                            src="/branding/ai4africa-icon-circle.png"
-                            alt="AI4 Africa Apps"
+                            src="/logo-circle.png"
+                            alt="AI4Africa"
                             width={36}
                             height={36}
                             className="h-9 w-9 rounded-full object-contain"
@@ -41,8 +42,8 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                 ) : (
                     <div className="flex items-center gap-2.5 min-w-0">
                         <Image
-                            src="/branding/ai4africa-icon-circle.png"
-                            alt="AI4 Africa Apps"
+                            src="/logo-circle.png"
+                            alt="AI4Africa"
                             width={36}
                             height={36}
                             className="h-9 w-9 shrink-0 rounded-full object-contain"
@@ -53,7 +54,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                                 {appName}
                             </h1>
                             <p className="text-[10px] text-muted-foreground font-medium truncate">
-                                Powered by WA-AKG
+                                WhatsApp inbox
                             </p>
                         </div>
                     </div>
@@ -71,6 +72,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                         <div suppressHydrationWarning={true} className="h-8 w-8 rounded-lg bg-brand-muted flex items-center justify-center text-xs font-bold text-brand">
                             {userName?.charAt(0)?.toUpperCase() || "U"}
                         </div>
+                        <ThemeToggle />
                         <button
                             onClick={() => signOut({ callbackUrl: "/auth/login" })}
                             className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
@@ -93,14 +95,17 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                                 <p className="text-[10px] text-muted-foreground truncate">{userEmail}</p>
                             </div>
                         </div>
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-full flex items-center justify-center gap-2 text-xs h-8 rounded-lg border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors"
-                            onClick={() => signOut({ callbackUrl: "/auth/login" })}
-                        >
-                            <LogOut size={14} /> Sign Out
-                        </Button>
+                        <div className="flex items-center gap-2">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="flex-1 flex items-center justify-center gap-2 text-xs h-8 rounded-lg border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors"
+                                onClick={() => signOut({ callbackUrl: "/auth/login" })}
+                            >
+                                <LogOut size={14} /> Sign Out
+                            </Button>
+                            <ThemeToggle />
+                        </div>
                         <p className="text-[9px] text-muted-foreground/50 text-center mt-2 font-mono">v{version}</p>
                     </>
                 )}

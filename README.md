@@ -1,20 +1,18 @@
 <p align="center">
-  <img src="public/branding/ai4africa-icon-circle.png" alt="AI4 AFRICA APPS" width="88" height="88" />
+  <img src="public/logo-circle.png" alt="AI4Africa" width="88" height="88" />
 </p>
 
-<h1 align="center">WA-AKG · AI4Africa</h1>
+<h1 align="center">AI4Africa · WhatsApp inbox</h1>
 
 <p align="center">
-  Open-source WhatsApp gateway from
-  <a href="https://github.com/mrifqidaffaaditya/WA-AKG">WA-AKG</a>,
-  branded for <strong>AI4 AFRICA APPS</strong> customer deploys.
+  Connect WhatsApp, scan a QR code, and run your inbox from one dashboard.
 </p>
 
 <p align="center">
-  <a href="DEPLOY.md">Deploy (Fly / Render / Railway)</a>
-  ·
-  <a href="https://github.com/mrifqidaffaaditya/WA-AKG">Upstream project</a>
+  <a href="DEPLOY.md">Deploy</a>
 </p>
+
+**Deploy in 3 steps:** copy `.env.example` → `.env`, edit `AUTH_SECRET` / `BASE_URL` / admin login, then `fly deploy` or `docker build`. The image includes your `.env` so Fly does not need extra secrets. Full notes: [DEPLOY.md](DEPLOY.md).
 
 ---
 

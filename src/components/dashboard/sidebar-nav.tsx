@@ -215,17 +215,14 @@ function NavLink({ item, active, isCollapsed }: { item: NavItem; active: boolean
                 transition-all duration-200 group relative
                 ${isCollapsed ? "justify-center px-2 py-2.5 mx-1" : "gap-3 px-3 py-2"}
                 ${active
-                    ? "text-brand bg-brand-muted shadow-sm border-l-2 border-brand rounded-l-none"
+                    ? "border-l-4 border-brand bg-brand-muted font-semibold text-brand rounded-l-none"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                 }
             `}
         >
-            {active && !isCollapsed && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-primary rounded-r-full" />
-            )}
             <Icon
                 size={isCollapsed ? 20 : 17}
-                className={`flex-shrink-0 transition-colors duration-200 ${active ? "text-primary" : "text-muted-foreground/70 group-hover:text-foreground"}`}
+                className={`flex-shrink-0 transition-colors duration-200 ${active ? "text-brand" : "text-muted-foreground/70 group-hover:text-foreground"}`}
             />
             {!isCollapsed && <span className="truncate">{item.label}</span>}
         </Link>

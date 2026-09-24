@@ -15,20 +15,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const APP_DESCRIPTION = "Self-hosted WhatsApp Gateway with Multi-device support, Auto-replies, API integration, and session management dashboard.";
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://wa-akg.app";
+const APP_DESCRIPTION = "Connect WhatsApp, scan a QR code, and run your inbox, auto-replies, and broadcasts from one dashboard.";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://wa-akg-ai4africa.fly.dev";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#006b5f" },
+    { media: "(prefers-color-scheme: dark)", color: "#008578" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  let appName = "WA-AKG";
+  let appName = "AI4Africa";
   try {
     // @ts-ignore
     const config = await prisma.systemConfig.findUnique({ where: { id: "default" } });
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     console.error("Failed to fetch system config for metadata:", e);
   }
 
-  const appDefaultTitle = `${appName} | Premium WhatsApp Gateway`;
+  const appDefaultTitle = `${appName} | WhatsApp inbox`;
 
   return {
     metadataBase: new URL(APP_URL),
@@ -48,10 +48,17 @@ export async function generateMetadata(): Promise<Metadata> {
     description: APP_DESCRIPTION,
     applicationName: appName,
     generator: "Next.js",
+    icons: {
+      icon: [
+        { url: "/favicon.ico" },
+        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
     keywords: [
-      "whatsapp gateway", "whatsapp api", "whatsapp bot", "whatsapp management",
-      "self-hosted", "wa gateway", "whatsapp multi-device", "auto-reply",
-      "whatsapp dashboard", "whatsapp web api"
+      "AI4Africa", "WhatsApp inbox", "WhatsApp automation",
+      "self-hosted", "auto-reply", "WhatsApp dashboard"
     ],
     referrer: "origin-when-cross-origin",
     authors: [{ name: appName }],
@@ -106,6 +113,11 @@ export default function RootLayout({
         {/* DNS prefetch for performance */}
         <link rel="dns-prefetch" href={APP_URL} />
         <link rel="preconnect" href={APP_URL} crossOrigin="anonymous" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('a4a-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
+          }}
+        />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased text-foreground bg-background selection:bg-primary/30 selection:text-primary-foreground min-h-screen flex flex-col`}

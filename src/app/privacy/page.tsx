@@ -84,9 +84,9 @@ export default function PrivacyPage() {
                             WA-AKG utilizes the <code>@whiskeysockets/baileys</code> library to communicate directly with WhatsApp's servers. By using this gateway, your server will establish a direct web-socket connection to WhatsApp. Please be aware that your use of WhatsApp is still subject to Meta's Privacy Policy.
                         </p>
 
-                        <div className="mt-12 p-6 bg-blue-500/5 rounded-2xl border border-blue-500/10">
-                            <p className="font-semibold mb-2">Need Further Details?</p>
-                            <p className="text-sm text-muted-foreground mb-0">If you have specific questions about data handling or wish to audit the code, please visit our <Link href="https://github.com/mrifqidaffaaditya/WA-AKG">GitHub Repository</Link>.</p>
+                        <div className="mt-12 p-6 bg-brand/5 rounded-2xl border border-brand/10">
+                            <p className="font-semibold mb-2">Need further details?</p>
+                            <p className="text-sm text-muted-foreground mb-0">Questions about data handling go to your administrator. This instance is hosted for your business.</p>
                         </div>
                     </div>
                 </div>

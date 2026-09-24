@@ -87,7 +87,7 @@ const navGroups: NavGroup[] = [
     // },
 ];
 
-export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
+export function MobileNav({ appName = "AI4Africa" }: { appName?: string }) {
     const [open, setOpen] = useState(false);
     const pathname = usePathname();
     const { data: session } = useSession();
@@ -107,19 +107,19 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[85vw] sm:w-[320px] p-0 flex flex-col">
-                <SheetHeader className="px-5 py-4 text-left border-b border-slate-100">
-                    <div className="space-y-2">
+                <SheetHeader className="px-5 py-4 text-left border-b border-border">
+                    <div className="flex items-center gap-3">
                         <Image
-                            src="/branding/ai4africa-icon-circle.png"
-                            alt="AI4 Africa Apps"
+                            src="/logo-circle.png"
+                            alt="AI4Africa"
                             width={40}
                             height={40}
                             className="h-10 w-10 rounded-full object-contain"
                         />
                         <div className="min-w-0">
-                            <SheetTitle className="text-lg font-bold text-slate-800">{appName}</SheetTitle>
-                            <SheetDescription className="text-[11px] text-slate-400">
-                                Powered by WA-AKG (open source)
+                            <SheetTitle className="text-lg font-bold text-brand">{appName}</SheetTitle>
+                            <SheetDescription className="text-[11px] text-muted-foreground">
+                                WhatsApp inbox
                             </SheetDescription>
                         </div>
                     </div>
@@ -135,7 +135,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                         return (
                             <div key={group.label} className="mb-1">
                                 {group.label !== "Main" && (
-                                    <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                    <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                                         {group.label}
                                     </p>
                                 )}
@@ -151,17 +151,14 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                                                 transition-all duration-200 group relative
                                                 gap-3 px-3 py-2
                                                 ${isActive(href)
-                                                    ? "text-primary bg-primary/10 shadow-sm"
+                                                    ? "border-l-4 border-brand bg-brand-muted font-semibold text-brand rounded-l-none"
                                                     : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                                                 }
                                             `}
                                         >
-                                            {isActive(href) && (
-                                                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-primary rounded-r-full" />
-                                            )}
                                             <Icon
                                                 size={17}
-                                                className={`flex-shrink-0 transition-colors duration-200 ${isActive(href) ? "text-primary" : "text-muted-foreground/70 group-hover:text-foreground"}`}
+                                                className={`flex-shrink-0 transition-colors duration-200 ${isActive(href) ? "text-brand" : "text-muted-foreground/70 group-hover:text-foreground"}`}
                                             />
                                             <span className="truncate">{label}</span>
                                         </Link>
@@ -172,14 +169,14 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                     })}
                 </nav>
 
-                <div className="p-4 border-t border-slate-100 bg-slate-50/50">
+                <div className="p-4 border-t border-border bg-muted/40">
                     <div className="flex items-center gap-3 mb-3">
-                        <div className="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-semibold text-slate-600">
+                        <div className="h-8 w-8 rounded-full bg-brand-muted flex items-center justify-center text-xs font-semibold text-brand">
                             {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-slate-700 truncate">{session?.user?.name || "User"}</p>
-                            <p className="text-[11px] text-slate-400 truncate">{session?.user?.email}</p>
+                            <p className="text-sm font-medium text-foreground truncate">{session?.user?.name || "User"}</p>
+                            <p className="text-[11px] text-muted-foreground truncate">{session?.user?.email}</p>
                         </div>
                     </div>
                     <Button
@@ -193,7 +190,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                     >
                         <LogOut size={14} /> Sign Out
                     </Button>
-                    <p className="text-[10px] text-slate-300 text-center mt-2 font-mono">v{pkg.version}</p>
+                    <p className="text-[10px] text-muted-foreground/50 text-center mt-2 font-mono">v{pkg.version}</p>
                 </div>
             </SheetContent>
         </Sheet>

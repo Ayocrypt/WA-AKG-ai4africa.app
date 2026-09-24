@@ -2,9 +2,9 @@
 # WA-AKG — single-container deploy (SQLite by default)
 # =============================================================================
 # Easy path (customers / Fly / Render / Railway):
-#   docker build -t wa-akg .
-#   docker run --rm -p 3030:3000 --env-file .env \
-#     -v wa-akg-data:/app/data -v wa-akg-uploads:/app/uploads wa-akg
+#   1. cp .env.example .env   and edit AUTH_SECRET, BASE_URL, ADMIN_*
+#   2. docker build -t wa-akg .     (or: fly deploy)
+#   .env is copied into the image so Fly/Render just work.
 #
 # NOT for Vercel — needs a long-running Node process (Baileys WhatsApp sockets)
 # and a writable disk for SQLite + media. Use Fly, Render, Railway, or a VPS.
@@ -26,7 +26,7 @@ COPY prisma ./prisma/
 COPY scripts/prepare-prisma.js ./scripts/prepare-prisma.js
 RUN npm ci --legacy-peer-deps && npm cache clean --force
 
-# Source & build (.env is excluded by .dockerignore — secrets stay out of the image)
+# Source & build — includes .env so AUTH_SECRET etc. are in the image
 COPY . .
 RUN if [ "$DB_PROVIDER" = "mysql" ]; then \
       export DATABASE_URL="mysql://root:build@127.0.0.1:3306/wa_akg"; \
@@ -55,6 +55,7 @@ COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/tsconfig.json ./
+COPY --from=builder /app/.env* ./
 
 RUN mkdir -p /app/data /app/uploads
 

@@ -1,41 +1,42 @@
-# WA-AKG on Fly.io — uses ./Dockerfile (SQLite by default)
-# Deploy: fly launch (first time) OR fly deploy
-# Secrets: fly secrets set AUTH_SECRET=... BASE_URL=https://<app>.fly.dev NEXTAUTH_URL=https://<app>.fly.dev ...
+# fly.toml app configuration file generated for wa-akg-ai4africa on 2026-09-23T12:31:04+01:00
 #
-# Keep machines running — Baileys WhatsApp sockets die if the VM auto-stops.
-# No Fly volumes by default (extra cost). Data lives on the machine disk and
-# can disappear on redeploy/restart — fine for light / customer demos.
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-app = "wa-akg-ai4africa"
-primary_region = "lhr"
+app = 'wa-akg-ai4africa'
+primary_region = 'lhr'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  NODE_ENV = "production"
-  PORT = "3000"
-  HOSTNAME = "0.0.0.0"
-  DB_PROVIDER = "sqlite"
-  DATABASE_URL = "file:../data/wa_akg.db"
+  DATABASE_URL = 'file:../data/wa_akg.db'
+  DB_PROVIDER = 'sqlite'
+  HOSTNAME = '0.0.0.0'
+  NODE_ENV = 'production'
+  PORT = '3000'
+  AUTH_TRUST_HOST = 'true'
+  BASE_URL = 'https://wa-akg-ai4africa.fly.dev'
+  NEXTAUTH_URL = 'https://wa-akg-ai4africa.fly.dev'
+  NEXT_PUBLIC_APP_URL = 'https://wa-akg-ai4africa.fly.dev'
+  NEXT_PUBLIC_API_URL = 'https://wa-akg-ai4africa.fly.dev/api'
+  APP_NAME = 'AI4Africa'
+  NEXT_PUBLIC_AI4AFRICA_APP_URL = 'https://whatsapp.ai4africa.app'
 
+# Public HTTP on 80/443. First `fly deploy` auto-allocates free shared IPv4 + IPv6.
+# There is no [[ips]] key in fly.toml — Fly owns IPs at the app level, not in this file.
 [http_service]
   internal_port = 3000
   force_https = true
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
-  processes = ["app"]
 
-# Optional persistent disks (costs money — leave commented unless you need it)
-# Create first: fly volumes create wa_akg_data --region lhr --size 1
-# [[mounts]]
-#   source = "wa_akg_data"
-#   destination = "/app/data"
-# [[mounts]]
-#   source = "wa_akg_uploads"
-#   destination = "/app/uploads"
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 200
+    hard_limit = 250
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "1024mb"
+  size = 'shared-cpu-1x'
+  memory = '1024mb'

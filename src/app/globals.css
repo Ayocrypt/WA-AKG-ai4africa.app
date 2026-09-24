@@ -151,13 +151,13 @@
   --chart-4: #fbbf24;
   --chart-5: #f87171;
 
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f1f5f9;
+  --sidebar: #131316;
+  --sidebar-foreground: #fafafa;
   --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: var(--brand-foreground);
   --sidebar-accent: var(--brand-muted);
   --sidebar-accent-foreground: var(--brand-light);
-  --sidebar-border: #1e293b;
+  --sidebar-border: #2a2a2e;
   --sidebar-ring: var(--brand);
 }
 
